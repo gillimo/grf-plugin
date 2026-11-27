@@ -1,0 +1,9 @@
+# Isolated MCP deployment plan
+
+Do not change the existing grf-authority service or its private data. Build mobile-mcp/Dockerfile separately and use a distinct, stable HTTPS origin. The current Azure subscription contains a Consumption environment, but free grants are shared and resource charges cannot be ruled out. New resources require cost acceptance. Initial configuration: one worker per replica, 0.25 vCPU, 0.5 GiB RAM, min replicas 0, max replicas 1, HTTPS only, port 8080. Keep access logging disabled at the application; confirm hosting diagnostics/retention before deployment. Configure ingress/platform throttling and a spending alert; budget alerts are not hard limits. The per-process global limiter is not a distributed or per-user limiter and does not cap ingress charges. No authentication or user account is needed for these bounded stateless tools. Review public abuse protections, mTLS options and privacy before exposing the endpoint.
+
+The MCP URL must remain stable because the reviewed plugin origin cannot be changed between versions. Public launch needs a real endpoint, exact domain challenge, reviewer-accessible video of actual ChatGPT use, individual or business publisher verification, and a completed OpenAI review. The script prepare_submission.py refuses a missing demo URL and probes the live MCP endpoint before packaging. Do not submit v0.1.1 as skills-only if mobile is a requirement.
+
+Private testing can use a Secure MCP Tunnel if supported by the account and workspace. It is not a substitute for the public endpoint. Test fresh sessions and record real discovery and execution; the local transport tests are not model-routing results.
+
+Deployment remains pending; no cloud resources were created. Dockerfile is authored but a Linux container build has not been run on this machine.

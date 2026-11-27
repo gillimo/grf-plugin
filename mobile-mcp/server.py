@@ -4,6 +4,7 @@ from pydantic import Field
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 from verifier import verify, compare
+from transport import make_app
 
 mcp = FastMCP("GRF Work Verification", host="127.0.0.1", port=8765,
               stateless_http=True, json_response=True)
@@ -27,5 +28,8 @@ def grf_check_protected_values(
     """Use when a user wants to prevent repeat mistakes or unintended regressions in a structured AI deliverable by comparing specific protected values with a known-good baseline. Returns deterministic pass/fail for each protected path and baseline/candidate hashes. Do not use without an actual supplied baseline, to claim all code behavior is preserved, to inspect external files, or to enforce rules outside this check."""
     return compare(baseline,candidate,protected_paths)
 
+app = make_app(mcp.streamable_http_app())
+
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http")
+    import uvicorn
+    uvicorn.run(app, host="127.0.0.1", port=8765, access_log=False)

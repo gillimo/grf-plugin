@@ -11,7 +11,7 @@ class TransportTest(unittest.TestCase):
             s.bind(("127.0.0.1",0))
             port=s.getsockname()[1]
         root=Path(__file__).resolve().parent
-        proc=subprocess.Popen([sys.executable,"-c",f"import uvicorn; from server import mcp; uvicorn.run(mcp.streamable_http_app(),host='127.0.0.1',port={port},log_level='warning')"],cwd=root,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        proc=subprocess.Popen([sys.executable,"-c",f"import uvicorn; from server import app; uvicorn.run(app,host='127.0.0.1',port={port},log_level='warning')"],cwd=root,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         try:
             for _ in range(100):
                 if proc.poll() is not None: self.fail("MCP server exited before readiness")

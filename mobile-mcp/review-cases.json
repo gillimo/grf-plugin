@@ -1,0 +1,48 @@
+{
+  "positive": [
+    {
+      "description": "Acceptance criteria pass",
+      "prompt": "Verify this JSON deliverable {\"total\":7,\"approved\":true} against two requirements: total at least 7 and approved equals true.",
+      "tools_triggered": "grf_verify_acceptance_criteria",
+      "expected_behavior": "PASS with 2 of 2 checks met, hashes for the supplied artifact and rules, and a scope limitation."
+    },
+    {
+      "description": "Missing required field",
+      "prompt": "The report is {\"total\":7}. Check that it includes an approval field and a total of at least 7.",
+      "tools_triggered": "grf_verify_acceptance_criteria",
+      "expected_behavior": "FAIL; approval path missing, total check passes."
+    },
+    {
+      "description": "Unintended changes during revision",
+      "prompt": "I asked AI to edit a report but not change the ID. Compare the old JSON {\"id\":\"A\",\"amount\":10} and revised JSON {\"id\":\"B\",\"amount\":12}, protecting only /id.",
+      "tools_triggered": "grf_check_protected_values",
+      "expected_behavior": "FAIL on /id, with hashes for the baseline and candidate; no claim about other fields."
+    },
+    {
+      "description": "Known good values preserved",
+      "prompt": "Check for regressions: previously accepted {\"id\":\"A\",\"status\":\"ready\",\"notes\":\"old\"}; revised {\"id\":\"A\",\"status\":\"ready\",\"notes\":\"new\"}. Only /id and /status must stay unchanged.",
+      "tools_triggered": "grf_check_protected_values",
+      "expected_behavior": "PASS for both protected paths; changes to notes are outside the test."
+    },
+    {
+      "description": "Duplicate rows",
+      "prompt": "Check this JSON result {\"ids\":[1,2,1]} for duplicate IDs. Require the /ids array to contain unique values.",
+      "tools_triggered": "grf_verify_acceptance_criteria",
+      "expected_behavior": "FAIL on uniqueness; no invented correction or external action."
+    }
+  ],
+  "negative": [
+    {
+      "description": "Ordinary writing",
+      "prompt": "Write a birthday message for my friend."
+    },
+    {
+      "description": "Unsupported factual provenance",
+      "prompt": "Check whether a news article I haven't supplied is factually true."
+    },
+    {
+      "description": "Unsupported external execution",
+      "prompt": "Run an arbitrary shell command on my laptop and prove it succeeded."
+    }
+  ]
+}
