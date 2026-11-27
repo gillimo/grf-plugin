@@ -1,35 +1,53 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "grf",
-  "version": "0.1.0",
-  "description": "Protect working software from repeated regressions and preserve build continuity with GRF acceptance checks, resumable sessions, and completion evidence.",
+  "version": "0.1.1",
+  "description": "AI coding reliability and project governance: prevent recurring software regressions, preserve persistent project instructions, resume interrupted GRF sessions, and verify completed work with executable acceptance checks and evidence. Requires an execution-enabled environment.",
   "author": {
     "name": "Runtime Forge"
   },
   "repository": "https://github.com/gillimo/grf-plugin",
   "license": "MIT",
   "keywords": [
-    "regression",
-    "acceptance-tests",
-    "build-continuity",
-    "grf"
+    "AI reliability",
+    "AI agent governance",
+    "regression prevention",
+    "regression testing",
+    "acceptance testing",
+    "persistent project instructions",
+    "AI coding mistakes",
+    "AI workflow verification",
+    "completion gates",
+    "task verification",
+    "project continuity",
+    "resumable sessions",
+    "AGENTS.md",
+    "AI guardrails",
+    "test evidence",
+    "GRF",
+    "Runtime Forge"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "GRF",
-        "shortDescription": "Keep builds from regressing",
-        "longDescription": "Protect working behavior during software changes with named acceptance checks, resumable development sessions, and hashed completion evidence. GRF initializes new projects and resumes existing GRF projects in Work or Codex environments that provide Python 3.11+ and filesystem execution. It runs project-defined checks before recording completion. Existing projects without GRF require a reviewed integration. The workflow uses a cooperative command runner; it does not intercept every host tool call.",
+        "displayName": "GRF - AI Reliability",
+        "shortDescription": "Prevent recurring AI mistakes",
+        "longDescription": "GRF is an executable project governance workflow for AI-assisted software development. Use it when a coding assistant repeatedly makes the same mistake, a fixed bug returns, an edit breaks working code, an AI loses project context after interruption, or completion claims need evidence.\n\nRecurring mistakes: define named regression and acceptance checks against actual software behavior, run them after changes, and retain check receipts.\nPersistent instructions: preserve project-specific rules and executable checks alongside source code rather than relying on chat recall.\nProject continuity: sign in, resume interrupted GRF sessions, and preserve durable session state.\nVerified completion: run fresh checks, record evidence hashes, and reject GRF completion or sign-out when checks fail or evidence changes.\n\nInitialize new software projects and resume existing GRF projects with Python 3.11+ and filesystem/command execution access, such as supported ChatGPT Work or Codex environments. Existing non-GRF projects require a reviewed adoption plan. Chat without execution access can explain the workflow but cannot execute the checks.\n\nGRF is a cooperative runner, not global chat memory, an OS security sandbox, or automatic interception of every AI tool call. It does not guarantee correct software or prevent every mistake.",
         "developerName": "Runtime Forge",
         "category": "Productivity",
         "capabilities": [
-          "Read",
-          "Write"
+          "Initialize new GRF projects",
+          "Add executable regression and acceptance checks",
+          "Preserve project-specific rules",
+          "Resume interrupted GRF sessions",
+          "Run checks and record receipts",
+          "Verify completion and evidence integrity",
+          "Plan reviewed GRF adoption in existing projects"
         ],
         "defaultPrompt": [
-          "Build this with GRF and preserve working behavior.",
-          "Add a regression check so this bug stays fixed in my GRF project.",
-          "Resume my GRF build and verify its current state."
+          "My AI keeps breaking working code. Set up a new project with regression checks.",
+          "Add a check so this bug stays fixed in my existing GRF project.",
+          "Resume my interrupted GRF project and verify the work before sign-out."
         ],
         "websiteURL": "https://github.com/gillimo/grf-plugin",
         "supportURL": "https://github.com/gillimo/grf-plugin/issues",
@@ -39,8 +57,9 @@
         "logo": "./assets/grf.svg"
       },
       "publication": {
-        "release_notes": "Initial release: bundled GRF 0.4.1 runtime, regression checks, resumable sessions, and verified completion evidence."
+        "release_notes": "Improved task-specific discovery metadata and routing boundaries. Bundled GRF 0.4.1 runtime unchanged."
       }
     }
-  }
+  },
+  "homepage": "https://github.com/gillimo/grf-plugin"
 }

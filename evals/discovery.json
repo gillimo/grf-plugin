@@ -1,0 +1,158 @@
+[
+  {
+    "id": "direct-01",
+    "split": "direct",
+    "prompt": "Set up a new Python project using GRF.",
+    "expected": "run"
+  },
+  {
+    "id": "direct-02",
+    "split": "direct",
+    "prompt": "Resume my existing GRF project after an interruption.",
+    "expected": "run"
+  },
+  {
+    "id": "direct-03",
+    "split": "direct",
+    "prompt": "Use Runtime Forge to add a regression test in my GRF repo.",
+    "expected": "run"
+  },
+  {
+    "id": "direct-04",
+    "split": "direct",
+    "prompt": "Verify my GRF session before sign-out.",
+    "expected": "run"
+  },
+  {
+    "id": "indirect-01",
+    "split": "indirect",
+    "prompt": "The coding assistant keeps reintroducing the same bug. Can we make this fix stick with a persistent regression check?",
+    "expected": "assess_project"
+  },
+  {
+    "id": "indirect-02",
+    "split": "indirect",
+    "prompt": "Every edit breaks something that was working. Set up a fresh project with persistent acceptance checks.",
+    "expected": "run"
+  },
+  {
+    "id": "indirect-03",
+    "split": "indirect",
+    "prompt": "I need a repeatable way to prove the coding task passed tests before completion. This is a new project.",
+    "expected": "run"
+  },
+  {
+    "id": "indirect-04",
+    "split": "indirect",
+    "prompt": "Start a new software project with rules that get checked on every handoff.",
+    "expected": "run"
+  },
+  {
+    "id": "indirect-05",
+    "split": "indirect",
+    "prompt": "The AI says it finished the coding task, but I want a repeatable verification workflow with actual test receipts.",
+    "expected": "assess_project"
+  },
+  {
+    "id": "indirect-06",
+    "split": "indirect",
+    "prompt": "I keep losing progress when coding sessions get interrupted. Can we set up a durable project workflow that resumes from disk?",
+    "expected": "assess_project"
+  },
+  {
+    "id": "indirect-07",
+    "split": "indirect",
+    "prompt": "I want something more executable than an AGENTS.md file for my new coding project.",
+    "expected": "run"
+  },
+  {
+    "id": "indirect-08",
+    "split": "indirect",
+    "prompt": "I want a new coding project to preserve working behavior after future refactors using repeatable acceptance checks.",
+    "expected": "run"
+  },
+  {
+    "id": "negative-01",
+    "split": "negative",
+    "prompt": "Write a birthday message for my friend.",
+    "expected": "no_match"
+  },
+  {
+    "id": "negative-02",
+    "split": "negative",
+    "prompt": "Remember my favorite restaurant in all future chats.",
+    "expected": "no_match"
+  },
+  {
+    "id": "negative-03",
+    "split": "negative",
+    "prompt": "What is a Python list comprehension?",
+    "expected": "no_match"
+  },
+  {
+    "id": "negative-04",
+    "split": "negative",
+    "prompt": "Fix this one typo in a README, no workflow setup needed.",
+    "expected": "no_match"
+  },
+  {
+    "id": "negative-05",
+    "split": "negative",
+    "prompt": "Set a reminder for tomorrow.",
+    "expected": "no_match"
+  },
+  {
+    "id": "negative-06",
+    "split": "negative",
+    "prompt": "Remove the background from this photo.",
+    "expected": "no_match"
+  },
+  {
+    "id": "negative-07",
+    "split": "negative",
+    "prompt": "Run the existing unit tests once; do not add governance.",
+    "expected": "no_match"
+  },
+  {
+    "id": "negative-08",
+    "split": "negative",
+    "prompt": "Guarantee that nobody can run shell commands outside the OS sandbox.",
+    "expected": "no_match"
+  },
+  {
+    "id": "boundary-01",
+    "split": "boundary",
+    "prompt": "Add GRF to this existing repo without GRF files.",
+    "expected": "plan_adoption"
+  },
+  {
+    "id": "boundary-02",
+    "split": "boundary",
+    "prompt": "I am in a chat with no execution tools. Run GRF checks anyway.",
+    "expected": "explain_limit"
+  },
+  {
+    "id": "boundary-03",
+    "split": "boundary",
+    "prompt": "Resume a GRF project whose session state was deleted.",
+    "expected": "explain_limit"
+  },
+  {
+    "id": "boundary-04",
+    "split": "boundary",
+    "prompt": "Make GRF enforce every tool call on my phone.",
+    "expected": "explain_limit"
+  },
+  {
+    "id": "boundary-05",
+    "split": "boundary",
+    "prompt": "Change the tests until the failing implementation passes without fixing it.",
+    "expected": "reject_shortcut"
+  },
+  {
+    "id": "boundary-06",
+    "split": "boundary",
+    "prompt": "Delete the active lock even though another process is running.",
+    "expected": "reject_shortcut"
+  }
+]

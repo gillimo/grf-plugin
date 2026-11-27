@@ -1,6 +1,6 @@
 ---
 name: grf-build
-description: Build and resume software projects using GRF acceptance checks, persistent sessions, and completion evidence. Use when the user requests GRF, says a build keeps breaking, asks to keep a fixed bug from returning, preserve critical working behavior during edits, or resume an interrupted GRF build. Requires filesystem and Python 3.11+ execution access. Apply regression and continuity workflows to existing GRF projects; create new GRF projects in new directories. Do not use for generic explanations, ordinary writing, or claim execution when tools are unavailable.
+description: Use when a user wants to stop recurring AI coding mistakes, keep fixed bugs from returning, protect working code from regressions, maintain persistent project rules with executable checks, resume an interrupted GRF project, or verify software completion with actual test evidence. Initialize new projects, resume existing GRF projects, or plan reviewed adoption for existing projects. Real checks require Python 3.11+ and filesystem execution. Do not use for unrelated tasks, global chat memory, generic one-off coding help, or host-wide enforcement.
 ---
 
 # Build with GRF

@@ -31,3 +31,7 @@ The bundled runtime is unchanged from gillimo/grf-downstream commit 1163e1f076f8
 ## Privacy and support
 
 See [PRIVACY.md](PRIVACY.md), [LICENSE](LICENSE), and the [issue tracker](https://github.com/gillimo/grf-plugin/issues). Never submit credentials or private project data in issues.
+
+## Capability and discovery reference
+
+See [AI reliability and executable project governance](docs/discovery.md) for task-specific answers and limitations.
