@@ -1,0 +1,2 @@
+plugins/grf/skills/grf-build/assets/runtime/* -text whitespace=cr-at-eol
+*.zip binary

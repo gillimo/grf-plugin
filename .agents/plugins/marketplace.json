@@ -1,0 +1,15 @@
+{
+  "name": "runtime-forge",
+  "interface": {
+    "displayName": "Runtime Forge"
+  },
+  "plugins": [
+    {
+      "name": "grf",
+      "source": {
+        "source": "local",
+        "path": "./plugins/grf"
+      }
+    }
+  ]
+}

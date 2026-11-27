@@ -1,0 +1,12 @@
+{
+  "upstream_commit": "1163e1f076f8a216555e537f9bd204a3c1f4f443",
+  "upstream_version": "0.4.1",
+  "files": {
+    "grf_starter.py": "16d5d66334108e8683bce2d23bc91a8f4c5db106e477ff8f860c413a78b574f1",
+    "grf_client.py": "3e3bc21f04dcafd85e0e1dff9dffa271316fd19ec9f501d6c3c0fe50b4ee925f",
+    "grf_process.py": "ada3f7eb510f5f2f3080a14c80e434732d02a358ece62f8824a30f7cdd04f587",
+    "grf_relay.py": "d66ab7ce69b9395ca0059e7d04e300c98284b62479fdec7c3cf40ba6a7e138f8",
+    "requirements-relay.txt": "2a5e68dbe0f25153b77b60cca08cd8976c41e28104b60d785a0aeab58722fff4",
+    "LICENSE": "f6027e3cfd43a77a2d0701a92a07f26b80cd44486c8457dcacbef69d37f911b6"
+  }
+}

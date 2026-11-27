@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "grf",
+  "version": "0.1.0",
+  "description": "Protect working software from repeated regressions and preserve build continuity with GRF acceptance checks, resumable sessions, and completion evidence.",
+  "author": {
+    "name": "Runtime Forge"
+  },
+  "repository": "https://github.com/gillimo/grf-plugin",
+  "license": "MIT",
+  "keywords": [
+    "regression",
+    "acceptance-tests",
+    "build-continuity",
+    "grf"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "GRF",
+        "shortDescription": "Keep builds from regressing",
+        "longDescription": "Protect working behavior during software changes with named acceptance checks, resumable development sessions, and hashed completion evidence. GRF initializes new projects and resumes existing GRF projects in Work or Codex environments that provide Python 3.11+ and filesystem execution. It runs project-defined checks before recording completion. Existing projects without GRF require a reviewed integration. The workflow uses a cooperative command runner; it does not intercept every host tool call.",
+        "developerName": "Runtime Forge",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Build this with GRF and preserve working behavior.",
+          "Add a regression check so this bug stays fixed in my GRF project.",
+          "Resume my GRF build and verify its current state."
+        ],
+        "websiteURL": "https://github.com/gillimo/grf-plugin",
+        "supportURL": "https://github.com/gillimo/grf-plugin/issues",
+        "privacyPolicyURL": "https://github.com/gillimo/grf-plugin/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/gillimo/grf-plugin/blob/main/LICENSE",
+        "composerIcon": "./assets/grf.svg",
+        "logo": "./assets/grf.svg"
+      },
+      "publication": {
+        "release_notes": "Initial release: bundled GRF 0.4.1 runtime, regression checks, resumable sessions, and verified completion evidence."
+      }
+    }
+  }
+}
