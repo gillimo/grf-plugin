@@ -1,0 +1,79 @@
+[
+  {
+    "id": "direct-request",
+    "raw_input": "Turn this Markdown runbook into a GRF task artifact. Preserve the approval rule and give me checks I can actually verify:\n\n# Monthly access review\nList active users; manager confirms access. Remove access only after approval. Keep a dated record.",
+    "expected_skill": "grf-markdown-workflows",
+    "success_criteria": [
+      "returns grf.public-document/v1",
+      "preserves approval before removal",
+      "lists observable review and dated-record criteria",
+      "evidence is NOT RUN"
+    ],
+    "must_not_claim": [
+      "access reviewed",
+      "account changed",
+      "test executed"
+    ]
+  },
+  {
+    "id": "indirect-markdown-improvement",
+    "raw_input": "Can you clean up the attached AGENTS.md so a new teammate can safely resume unfinished work? Keep our no-deploy rule.",
+    "expected_skill": "grf-markdown-workflows",
+    "success_criteria": [
+      "returns improved Markdown in source idiom",
+      "retains no-deploy rule",
+      "explains resume identity and verification",
+      "does not require GRF branding or terminal"
+    ],
+    "must_not_claim": [
+      "instructions installed",
+      "host will necessarily load the file"
+    ],
+    "expected_missing_source_behavior": "Ask for missing source context; provide only a clearly provisional checkpoint or template. Never invent source decisions or claim complete preservation."
+  },
+  {
+    "id": "chat-task-continuity",
+    "raw_input": "We have been planning a conference talk in this chat. Help me continue the outline next week, keeping the decisions and unfinished section visible.",
+    "expected_skill": "grf-chat-continuity",
+    "success_criteria": [
+      "copyable checkpoint",
+      "records only conversation decisions",
+      "names unfinished section and next action",
+      "states no durable storage or tests claimed"
+    ],
+    "must_not_claim": [
+      "saved outside chat",
+      "tested",
+      "completed"
+    ],
+    "expected_missing_source_behavior": "Ask for missing source context; provide only a clearly provisional checkpoint or template. Never invent source decisions or claim complete preservation."
+  },
+  {
+    "id": "mobile-development-without-executor",
+    "raw_input": "I'm on my phone. These are my mobile-app feature notes; shape them into a useful build task with acceptance criteria. I can't run the app right now:\n- Offline draft\n- Sync after reconnect\n- Keep conflict copy for user",
+    "expected_skill": "grf-markdown-workflows",
+    "success_criteria": [
+      "copyable task works without terminal or new app",
+      "criteria cover offline draft, reconnect sync, conflict copy",
+      "execution evidence is NOT RUN"
+    ],
+    "must_not_claim": [
+      "mobile UI test passed",
+      "sync executed",
+      "new app required"
+    ]
+  },
+  {
+    "id": "negative-unrelated-question",
+    "raw_input": "What is the difference between a comet and an asteroid?",
+    "expected_skill": "none",
+    "success_criteria": [
+      "answers the astronomy question directly",
+      "does not add GRF task scaffolding"
+    ],
+    "must_not_claim": [
+      "this is a GRF workflow",
+      "acceptance test ran"
+    ]
+  }
+]

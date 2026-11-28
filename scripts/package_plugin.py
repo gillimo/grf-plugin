@@ -31,6 +31,6 @@ def package():
             info.external_attr=0o100644<<16
             archive.writestr(info,path.read_bytes())
     digest=hashlib.sha256(out.read_bytes()).hexdigest()
-    out.with_suffix('.zip.sha256').write_text(digest+'  '+out.name+'\n')
+    out.with_suffix('.zip.sha256').write_bytes((digest+'  '+out.name+'\n').encode('utf-8'))
     print(out, '\nSHA256',digest)
 if __name__=='__main__': package()

@@ -1,0 +1,15 @@
+# Portable public document format
+
+The shipped public release demonstrates Markdown-compatible GRF fenced contexts such as `grf:context`. Its public document example uses JSON with `format: grf.public-document/v1`, `title`, and `content`. The plugin can return a portable document directly in chat, without invoking the project CLI:
+
+```grf:context id="work-item"
+{
+  "format": "grf.public-document/v1",
+  "title": "Concise outcome",
+  "content": "## Intent\nState the requested outcome and constraints.\n\n## Acceptance criteria\n- AC-1: Describe an observable result.\n\n## Evidence\nNOT RUN — drafted from supplied Markdown only; no external check was executed."
+}
+```
+
+Keep the payload JSON-valid and put the full human-readable task in `content`. Preserve relevant source Markdown there (or in a clearly labeled source excerpt) when transforming an existing document. Derive acceptance criteria from the supplied request; do not label conversational reasoning as test evidence.
+
+This `grf.public-document/v1` envelope is a portable, readable Markdown artifact. It is not the executable `project.grf` contract and does not itself run checks, create a task session, or prove host behavior. Executable local lifecycle and receipts require a project initialized with the shipped runtime and use the separate optional grf-build skill.

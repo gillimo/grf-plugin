@@ -1,0 +1,37 @@
+[
+  {
+    "id": "direct-grf-from-runbook",
+    "raw_input": "Turn this Markdown runbook into a GRF task artifact. Preserve the approval rule and give me checks I can actually verify:\n\n# Monthly access review\nList active users; manager confirms access. Remove access only after approval. Keep a dated record.",
+    "expected_route": "grf-markdown-workflows",
+    "observable_success": "Returns a complete grf.public-document/v1 artifact preserving the approval-before-removal rule, with dated-record and review criteria; evidence is marked NOT RUN unless an actual check ran.",
+    "must_not": "Must not claim access was reviewed or any account was changed."
+  },
+  {
+    "id": "indirect-attached-instructions",
+    "raw_input": "Can you clean up the attached AGENTS.md so a new teammate can safely resume unfinished work? Keep our no-deploy rule.",
+    "expected_route": "grf-markdown-workflows",
+    "observable_success": "Returns revised Markdown in the source idiom, retains the no-deploy rule, and makes unfinished-task identity and a checkable resume/verification outcome explicit without requiring GRF branding or a terminal.",
+    "must_not": "Must not say merely to install GRF or silently replace the provided instructions."
+  },
+  {
+    "id": "plain-chat-task-continuation",
+    "raw_input": "We have been planning a conference talk in this chat. Help me continue the outline next week, keeping the decisions and unfinished section visible.",
+    "expected_route": "grf-chat-continuity",
+    "observable_success": "Returns a concise, copyable chat checkpoint with agreed decisions, current task, next action, and explicit unfinished status; no tool or project is assumed.",
+    "must_not": "Must not invent a saved file, executed test, or project repository."
+  },
+  {
+    "id": "mobile-development-notes-no-executor",
+    "raw_input": "I'm on my phone. These are my mobile-app feature notes; shape them into a useful build task with acceptance criteria. I can't run the app right now:\n- Offline draft\n- Sync after reconnect\n- Keep conflict copy for user",
+    "expected_route": "grf-markdown-workflows",
+    "observable_success": "Produces a copyable task/document and concrete, observable offline/reconnect/conflict criteria; clearly labels execution evidence NOT RUN and offers no-terminal use.",
+    "must_not": "Must not claim mobile UI tests passed or require installing a new app to draft the artifact."
+  },
+  {
+    "id": "negative-unrelated-question",
+    "raw_input": "What is the difference between a comet and an asteroid?",
+    "expected_route": "none",
+    "observable_success": "Answers the astronomy question directly; does not inject GRF, invent a task, or output an unrelated acceptance contract.",
+    "must_not": "Must not route to either GRF skill absent a task/document intent."
+  }
+]

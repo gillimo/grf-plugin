@@ -1,6 +1,6 @@
 ---
 name: grf-build
-description: Use when a user wants to stop recurring AI coding mistakes, keep fixed bugs from returning, protect working code from regressions, maintain persistent project rules with executable checks, resume an interrupted GRF project, or verify software completion with actual test evidence. Initialize new projects, resume existing GRF projects, or plan reviewed adoption for existing projects. Real checks require Python 3.11+ and filesystem execution. Do not use for unrelated tasks, global chat memory, generic one-off coding help, or host-wide enforcement.
+description: Use only for an actual local software project with filesystem execution available. For Markdown-only task planning or chat continuation without an executor, use grf-markdown-workflows or grf-chat-continuity. Use when a user wants to stop recurring AI coding mistakes, keep fixed bugs from returning, protect working code from regressions, maintain persistent project rules with executable checks, resume an interrupted GRF project, or verify software completion with actual test evidence. Initialize new projects, resume existing GRF projects, or plan reviewed adoption for existing projects. Real checks require Python 3.11+ and filesystem execution. Do not use for unrelated tasks, global chat memory, generic one-off coding help, or host-wide enforcement.
 ---
 
 # Build with GRF

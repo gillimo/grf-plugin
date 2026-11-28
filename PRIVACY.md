@@ -2,7 +2,10 @@
 
 Effective November 11, 2026. Publisher: Runtime Forge.
 
-This policy covers the GRF plugin's bundled local workflow and runtime. It does not cover ChatGPT, Codex, GitHub, or a separately operated GRF admission service.
+This policy covers the GRF plugin's portable chat skills and optional bundled local workflow and runtime. It does not cover ChatGPT, Codex, GitHub, or a separately operated GRF admission service.
+
+## Portable chat skills
+The portable skills process the text and attachments you choose to provide through your assistant platform. They return task documents and checkpoints in the conversation. They do not operate a Runtime Forge backend, create an external account, or independently transmit the conversation to Runtime Forge. The host platform processes and retains conversations and attachments under its own policies. A copyable checkpoint is not independent storage or an automatic account-wide memory service.
 
 ## Local processing and storage
 

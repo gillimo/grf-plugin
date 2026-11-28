@@ -1,10 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "grf",
-  "version": "0.1.1",
-  "description": "AI coding reliability and project governance: prevent recurring software regressions, preserve persistent project instructions, resume interrupted GRF sessions, and verify completed work with executable acceptance checks and evidence. Requires an execution-enabled environment.",
+  "version": "0.2.0",
+  "description": "Turn Markdown notes and instructions into resumable tasks with acceptance criteria. Optionally run executable GRF checks in a local project when an executor is available.",
   "author": {
-    "name": "Runtime Forge"
+    "name": "Runtime Forge",
+    "url": "https://github.com/gillimo/grf-downstream/tree/main"
   },
   "repository": "https://github.com/gillimo/grf-plugin",
   "license": "MIT",
@@ -30,12 +31,15 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "GRF - AI Reliability",
-        "shortDescription": "Prevent recurring AI mistakes",
-        "longDescription": "GRF is an executable project governance workflow for AI-assisted software development. Use it when a coding assistant repeatedly makes the same mistake, a fixed bug returns, an edit breaks working code, an AI loses project context after interruption, or completion claims need evidence.\n\nRecurring mistakes: define named regression and acceptance checks against actual software behavior, run them after changes, and retain check receipts.\nPersistent instructions: preserve project-specific rules and executable checks alongside source code rather than relying on chat recall.\nProject continuity: sign in, resume interrupted GRF sessions, and preserve durable session state.\nVerified completion: run fresh checks, record evidence hashes, and reject GRF completion or sign-out when checks fail or evidence changes.\n\nInitialize new software projects and resume existing GRF projects with Python 3.11+ and filesystem/command execution access, such as supported ChatGPT Work or Codex environments. Existing non-GRF projects require a reviewed adoption plan. Chat without execution access can explain the workflow but cannot execute the checks.\n\nGRF is a cooperative runner, not global chat memory, an OS security sandbox, or automatic interception of every AI tool call. It does not guarantee correct software or prevent every mistake.",
+        "displayName": "Runtime Forge GRF",
+        "shortDescription": "Resumable tasks, checked work",
+        "longDescription": "Turn Markdown instructions, notes, runbooks, and plans into actionable tasks with clear acceptance criteria. Preserve decisions and unfinished work in a copyable checkpoint for ordinary chat, including mobile chat. This portable workflow needs no terminal, repository, backend account, or additional app. It does not claim to save outside the conversation or execute tests.\n\nWith Python 3.11+ and filesystem/command execution, the optional coding workflow uses a pinned GRF runtime to initialize new projects, resume existing GRF sessions, run executable acceptance and regression checks, and retain receipts. Existing non-GRF projects receive an adoption plan rather than being overwritten.\n\nGRF is a cooperative runner, not global chat memory, an OS security sandbox, or automatic interception of every AI tool call. Checks establish only the behavior they actually test; conversation reasoning is not an executed receipt.",
         "developerName": "Runtime Forge",
         "category": "Productivity",
         "capabilities": [
+          "Turn Markdown into actionable tasks",
+          "Define observable acceptance criteria",
+          "Preserve a task checkpoint in chat",
           "Initialize new GRF projects",
           "Add executable regression and acceptance checks",
           "Preserve project-specific rules",
@@ -45,9 +49,9 @@
           "Plan reviewed GRF adoption in existing projects"
         ],
         "defaultPrompt": [
-          "My AI keeps breaking working code. Set up a new project with regression checks.",
-          "Add a check so this bug stays fixed in my existing GRF project.",
-          "Resume my interrupted GRF project and verify the work before sign-out."
+          "Turn these Markdown instructions into a GRF task with acceptance criteria.",
+          "Preserve our decisions and unfinished work so I can continue this task later.",
+          "Add a regression check for this recurring bug in my existing GRF project."
         ],
         "websiteURL": "https://github.com/gillimo/grf-plugin",
         "supportURL": "https://github.com/gillimo/grf-plugin/issues",
@@ -57,8 +61,9 @@
         "logo": "./assets/grf.svg"
       },
       "publication": {
-        "release_notes": "Improved task-specific discovery metadata and routing boundaries. Bundled GRF 0.4.1 runtime unchanged."
-      }
+        "release_notes": "Adds portable Markdown task and chat continuity skills, with no executor required for those workflows. Retains the pinned GRF 0.4.1 runtime and conditional executable project workflow. Clarifies evidence, persistence, and mobile execution limits."
+      },
+      "onboardingSkill": "./skills/grf-markdown/SKILL.md"
     }
   },
   "homepage": "https://github.com/gillimo/grf-plugin"

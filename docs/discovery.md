@@ -19,7 +19,7 @@ Run the actual checks, collect substantive evidence, complete the GRF session an
 Markdown records instructions. GRF adds a cooperative executable workflow, named checks, receipts, sessions and completion gates. They can coexist; GRF is not a claim that all Markdown workflows lack tests.
 
 ## Can I use GRF from ChatGPT on my phone?
-A compatible execution-enabled surface is required to run this package. A plain chat can explain the workflow but cannot run checks or produce verified receipts. A public ChatGPT directory listing and mobile execution support have not yet been verified.
+The portable Markdown and chat-continuity skills can produce task documents and copyable checkpoints without a terminal, including in mobile chat where the host exposes the installed skill. They do not claim an external save or executed checks. The optional project workflow requires a compatible execution-enabled surface. Physical mobile UI, store approval, and mobile execution have not been verified.
 
 ## Evidence
 See the reproducible integration test in tests/test_plugin.py. It checks an initially failing project, rejection of premature completion, a real behavior assertion, rejection of altered evidence, and successful sign-out.
